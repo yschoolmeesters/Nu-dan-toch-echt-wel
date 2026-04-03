@@ -3,236 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz: Par le feu (Tahar Ben Jelloun)</title>
+    <title>Test de lecture : Par le feu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        .fade-in { animation: fadeIn 0.5s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .correct-bg { background-color: #f0fdf4; border-color: #22c55e; }
+        .incorrect-bg { background-color: #fef2f2; border-color: #ef4444; }
+        .feedback-text { font-size: 0.95rem; margin-top: 0.5rem; font-style: italic; }
+        .lang-tip { background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.5rem; margin-top: 0.5rem; font-size: 0.85rem; }
     </style>
 </head>
-<body class="bg-stone-50 min-h-screen flex items-center justify-center p-4">
+<body class="bg-slate-100 text-gray-900 font-sans p-4 md:p-8">
 
-    <div id="quiz-container" class="max-w-2xl w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-stone-200">
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-3xl overflow-hidden border border-gray-200">
         <!-- Header -->
-        <div class="bg-red-700 p-6 text-white flex items-center justify-between">
-            <div>
-                <h1 class="text-xl font-bold uppercase tracking-tight">Par le feu</h1>
-                <p class="text-red-100 text-sm">Tahar Ben Jelloun | Niveau B1</p>
-            </div>
-            <div id="question-counter" class="bg-red-800 px-3 py-1 rounded-full text-sm font-medium">
-                Question 1/15
-            </div>
-        </div>
+        <header class="bg-blue-700 text-white p-8 text-center">
+            <h1 class="text-4xl font-bold mb-2">Par le feu</h1>
+            <p class="text-blue-100 italic text-lg">Test de lecture et d'analyse</p>
+        </header>
 
-        <!-- Progress Bar -->
-        <div class="w-full h-1 bg-stone-100">
-            <div id="progress-bar" class="h-full bg-red-500 transition-all duration-300" style="width: 6.6%"></div>
-        </div>
+        <div class="p-6 md:p-10 space-y-12">
+            
+            <!-- SECTION 1: LA SITUATION DE MOHAMED -->
+            <section class="space-y-6">
+                <h2 class="text-2xl font-bold text-blue-800 border-b-2 border-blue-200 pb-2">La situation de Mohamed</h2>
+                
+                <div class="space-y-8">
+                    <div class="question-block" id="q1">
+                        <p class="font-semibold mb-3">1. Vrai ou Faux : Mohamed est devenu le chef de famille parce que son père est décédé.</p>
+                        <div class="flex gap-6 ml-4">
+                            <label class="cursor-pointer"><input type="radio" name="q1" value="vrai" class="mr-2"> Vrai</label>
+                            <label class="cursor-pointer"><input type="radio" name="q1" value="faux" class="mr-2"> Faux</label>
+                        </div>
+                    </div>
 
-        <!-- Content -->
-        <div id="quiz-content" class="p-8">
-            <!-- Questions will be injected here -->
+                    <div class="question-block" id="q2">
+                        <p class="font-semibold mb-3">2. Vrai ou Faux : Mohamed a un diplôme de l'université mais il doit vendre des fruits pour survivre.</p>
+                        <div class="flex gap-6 ml-4">
+                            <label class="cursor-pointer"><input type="radio" name="q2" value="vrai" class="mr-2"> Vrai</label>
+                            <label class="cursor-pointer"><input type="radio" name="q2" value="faux" class="mr-2"> Faux</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">3. Donnez un exemple concret qui montre que Mohamed se sent très responsable de sa famille.</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-blue-500" rows="2" placeholder="Répondez ici..."></textarea>
+                    </div>
+
+                    <div class="question-block" id="q4">
+                        <p class="font-semibold mb-3">4. Décrivez Zineb : quel est son plus grand rêve ?</p>
+                        <div class="space-y-2 ml-4">
+                            <label class="block cursor-pointer"><input type="radio" name="q4" value="a" class="mr-2"> A) Ouvrir un magasin avec Mohamed.</label>
+                            <label class="block cursor-pointer"><input type="radio" name="q4" value="b" class="mr-2"> B) Partir vivre au Canada pour une meilleure vie.</label>
+                            <label class="block cursor-pointer"><input type="radio" name="q4" value="c" class="mr-2"> C) Devenir une femme politique importante.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block" id="q5">
+                        <p class="font-semibold mb-3">5. Vrai ou Faux : Mohamed aimerait bien un jour quitter le pays pour vivre ailleurs.</p>
+                        <div class="flex gap-6 ml-4 mb-3">
+                            <label class="cursor-pointer"><input type="radio" name="q5" value="vrai" class="mr-2"> Vrai</label>
+                            <label class="cursor-pointer"><input type="radio" name="q5" value="faux" class="mr-2"> Faux</label>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-1">Justifiez votre réponse :</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="2"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">6. Est-ce que Mohamed est un homme religieux ? Justifiez votre réponse.</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="2"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">7. Comment peut-on interpréter le fait que Mohamed brûle son diplôme ?</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="2"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: L'INTIMIDATION -->
+            <section class="space-y-6">
+                <h2 class="text-2xl font-bold text-orange-700 border-b-2 border-orange-200 pb-2">Le milieu du récit : Intimidation</h2>
+                <div class="space-y-8">
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">8. Montrez qu’il est difficile pour Mohamed de trouver un bon emplacement pour sa charrette.</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="2"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">9. Donnez deux exemples d’humiliations de la police envers Mohamed ou d'autres marchands.</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="3"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">10. Quel portrait est-ce qu’il est obligé d’afficher sur sa charrette ?</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="1"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">11. Quelle est la dernière humiliation ? Que fait la police avec sa charrette ?</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="2" placeholder="Ex: confiscation..."></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">12. Mohamed va à la mairie (préfecture) pour obtenir justice. Est-ce qu'il réussit ? Expliquez.</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="2"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: LA FIN ET LA POLITIQUE -->
+            <section class="space-y-6">
+                <h2 class="text-2xl font-bold text-red-800 border-b-2 border-red-200 pb-2">La fin et la politique</h2>
+                <div class="space-y-8">
+                    <div class="question-block" id="q13">
+                        <p class="font-semibold mb-3">13. Pourquoi le Président rend-il visite à Mohamed à l'hôpital ?</p>
+                        <div class="space-y-2 ml-4">
+                            <label class="block cursor-pointer"><input type="radio" name="q13" value="a" class="mr-2"> A) Parce qu'il est vraiment triste pour Mohamed.</label>
+                            <label class="block cursor-pointer"><input type="radio" name="q13" value="b" class="mr-2"> B) Pour faire de la publicité (propagande) et calmer le peuple.</label>
+                            <label class="block cursor-pointer"><input type="radio" name="q13" value="c" class="mr-2"> C) Pour donner de l'argent personnellement à la famille.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">14. À l'hôpital, ses sœurs disent : "Ce type achète la mort de notre frère pour se faire du fric". Expliquez cette phrase.</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="3"></textarea>
+                    </div>
+
+                    <div class="question-block" id="q15">
+                        <p class="font-semibold mb-3">15. Vrai ou Faux : À la fin de l'histoire, le Président doit quitter le pays en avion.</p>
+                        <div class="flex gap-6 ml-4">
+                            <label class="cursor-pointer"><input type="radio" name="q15" value="vrai" class="mr-2"> Vrai</label>
+                            <label class="cursor-pointer"><input type="radio" name="q15" value="faux" class="mr-2"> Faux</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: SYNTHÈSE -->
+            <section class="space-y-6">
+                <h2 class="text-2xl font-bold text-emerald-800 border-b-2 border-emerald-200 pb-2">Synthèse</h2>
+                <div class="space-y-8">
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">16. Expliquez la phrase suivante : « c’est l’histoire d’un homme simple... qui... a fini par devenir l’étincelle qui embrase le monde. »</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="4"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <p class="font-semibold mb-3">17. Donnez deux interprétations du titre de cette nouvelle.</p>
+                        <textarea class="w-full border-2 border-gray-200 p-3 rounded-xl" rows="2"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit -->
+            <div class="pt-8">
+                <button onclick="checkQuiz()" class="w-full bg-blue-700 text-white font-bold py-5 rounded-2xl hover:bg-blue-800 shadow-xl transition-all transform active:scale-95 text-xl">
+                    Vérifier mes réponses et voir le feedback
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-panel" class="hidden p-8 rounded-2xl border-4 border-blue-500 bg-blue-50 space-y-6">
+                <h3 class="text-3xl font-bold text-blue-900">Feedback</h3>
+                
+                <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 mb-6">
+                    <h4 class="font-bold text-amber-800 text-lg mb-2">💡 Conseil de langue (Taaladvies)</h4>
+                    <ul class="list-disc ml-5 space-y-2 text-amber-900">
+                        <li><strong>Parce que vs Car :</strong> Utilisez "Parce que" pour expliquer une raison. Attention à l'orthographe !</li>
+                        <li><strong>Le vs La :</strong> On dit <u>le</u> diplôme, <u>la</u> charrette, <u>la</u> police, <u>le</u> président.</li>
+                        <li><strong>Verbes :</strong> Attention à "Il veut" (wil) et "Il doit" (moet). Ne confondez pas avec "Il voit" (ziet).</li>
+                        <li><strong>Passé composé :</strong> Utilisez l'auxiliaire "être" pour les verbes de mouvement (Il <u>est</u> allé à la mairie).</li>
+                    </ul>
+                </div>
+
+                <div id="feedback-list" class="space-y-6">
+                    <!-- Feedback items inserted here -->
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        const quizData = [
-            {
-                question: "Qui est le protagoniste principal de 'Par le feu' de Tahar Ben Jelloun ?",
-                options: ["Un homme politique puissant en Tunisie.", "Mohamed, un jeune diplômé qui vend des fruits et légumes.", "Un policier qui regrette ses actions.", "Un étudiant qui organise une révolution à l'université."],
-                correct: 1,
-                feedback: "Correct ! Le livre raconte l'histoire de Mohamed, inspirée par Mohamed Bouazizi."
-            },
-            {
-                question: "Quelle est la situation financière de Mohamed et de sa famille ?",
-                options: ["Ils sont riches mais veulent plus de pouvoir.", "Ils appartiennent à la classe moyenne confortable.", "Ils vivent dans la pauvreté et Mohamed est le seul soutien de la famille.", "Ils reçoivent des aides importantes de l'État."],
-                correct: 2,
-                feedback: "Exactement. Mohamed porte toute la responsabilité financière de sa famille sur ses épaules."
-            },
-            {
-                question: "Quel est le problème principal de Mohamed avec les autorités locales ?",
-                options: ["Il n'a pas les bons diplômes pour travailler.", "Il refuse de payer des impôts légaux.", "Il est victime de harcèlement et de corruption de la part de la police.", "Il veut devenir maire de sa ville."],
-                correct: 2,
-                feedback: "Le livre souligne l'injustice constante et les demandes de pots-de-vin de la part de la police."
-            },
-            {
-                question: "Pourquoi Mohamed ne trouve-t-il pas de travail correspondant à ses études ?",
-                options: ["Parce qu'il a de mauvaises notes.", "À cause du chômage élevé et du manque de relations (piston).", "Parce qu'il préfère travailler en plein air.", "Parce qu'il n'a jamais fini l'école."],
-                correct: 1,
-                feedback: "C'est un thème central : même avec un diplôme, l'avenir est bouché sans corruption ou relations."
-            },
-            {
-                question: "Quel événement déclenche le désespoir final de Mohamed ?",
-                options: ["La police lui confisque sa balance et sa marchandise.", "Sa famille lui demande de partir.", "Il perd tout son argent au jeu.", "Son meilleur ami l'a trahi."],
-                correct: 0,
-                feedback: "La confiscation de son outil de travail est l'humiliation de trop qui lui enlève toute dignité."
-            },
-            {
-                question: "Que représente le geste de 's'immoler par le feu' dans ce récit ?",
-                options: ["Un accident tragique en travaillant.", "Un cri de protestation ultime contre l'injustice et le mépris.", "Une tradition ancienne de sa région.", "Une tentative d'attirer l'attention des médias pour devenir célèbre."],
-                correct: 1,
-                feedback: "C'est un acte de désespoir absolu pour dénoncer un système qui l'étouffe."
-            },
-            {
-                question: "Comment Tahar Ben Jelloun décrit-il la ville où vit Mohamed ?",
-                options: ["Comme un paradis touristique.", "Comme un lieu étouffant marqué par la chaleur et la misère.", "Comme une ville moderne et pleine d'opportunités.", "Comme un village calme et paisible."],
-                correct: 1,
-                feedback: "L'ambiance est lourde, reflétant la tension sociale et la souffrance des habitants."
-            },
-            {
-                question: "Quelle est l'attitude de Mohamed face à l'humiliation ?",
-                options: ["Il s'en moque et continue de sourire.", "Il répond par la violence physique immédiate.", "Il ressent une blessure profonde dans sa dignité d'homme.", "Il demande pardon aux policiers."],
-                correct: 2,
-                feedback: "L'honneur et la dignité sont des thèmes majeurs du livre. L'humiliation est insupportable pour lui."
-            },
-            {
-                question: "Quel rôle joue la mère de Mohamed dans l'histoire ?",
-                options: ["Elle encourage Mohamed à faire la révolution.", "Elle est le symbole de la douleur et de l'amour maternel.", "Elle travaille avec la police.", "Elle quitte la maison pour trouver du travail ailleurs."],
-                correct: 1,
-                feedback: "Sa relation avec sa mère montre l'humanité de Mohamed derrière le fait divers."
-            },
-            {
-                question: "Quel est l'impact de l'acte de Mohamed sur la société tunisienne dans le livre ?",
-                options: ["Tout le monde oublie vite ce qui s'est passé.", "Le gouvernement punit sévèrement sa famille.", "Cela déclenche une vague de manifestations et d'indignation.", "Les gens pensent qu'il était fou."],
-                correct: 2,
-                feedback: "Son sacrifice devient l'étincelle qui allume la révolution (le Printemps arabe)."
-            },
-            {
-                question: "Comment le style d'écriture de Ben Jelloun sert-il le message du livre ?",
-                options: ["C'est un style très compliqué et difficile à lire.", "C'est une écriture poétique mais directe qui montre la réalité cruelle.", "C'est un style humoristique pour dédramatiser la situation.", "L'auteur écrit comme un journaliste neutre."],
-                correct: 1,
-                feedback: "Ben Jelloun utilise une prose sensible pour donner une voix à ceux qui n'en ont pas."
-            },
-            {
-                question: "Pourquoi Mohamed ne veut-il pas émigrer illégalement vers l'Europe ?",
-                options: ["Parce qu'il a peur de l'eau.", "Parce qu'il aime son pays et veut y vivre dignement.", "Parce qu'il n'a pas de passeport.", "Ses parents lui interdisent de partir."],
-                correct: 1,
-                feedback: "Mohamed veut simplement avoir le droit de travailler et de vivre chez lui."
-            },
-            {
-                question: "Que dénonce principalement l'auteur à travers ce récit ?",
-                options: ["La paresse des jeunes diplômés.", "La dangerosité des produits inflammables.", "Le mépris des puissants envers les pauvres (la 'hogra').", "L'absence de religion dans la société."],
-                correct: 2,
-                feedback: "La 'hogra' est le mépris affiché par les autorités, ce qui pousse Mohamed au bout du rouleau."
-            },
-            {
-                question: "Quel sentiment Mohamed éprouve-t-il juste avant son acte ?",
-                options: ["Une grande joie de se libérer.", "Un vide immense et l'impossibilité de continuer.", "L'espoir que le président va l'aider.", "La peur de mourir et le regret immédiat."],
-                correct: 1,
-                feedback: "C'est l'impasse totale : il ne ziet plus aucune issue honorable à sa vie."
-            },
-            {
-                question: "Pourquoi 'Par le feu' est-il considéré comme un hommage ?",
-                options: ["Parce qu'il fait l'éloge du gouvernement.", "Parce qu'il rend hommage au courage des policiers.", "Parce qu'il redonne une dimension humaine et héroïque à un homme ordinaire.", "Parce qu'il célèbre la beauté des paysages tunisiens."],
-                correct: 2,
-                feedback: "Le livre transforme un drame social en une tragédie universelle sur la liberté."
-            }
-        ];
+        function checkQuiz() {
+            const resultsPanel = document.getElementById('results-panel');
+            const feedbackList = document.getElementById('feedback-list');
+            resultsPanel.classList.remove('hidden');
+            feedbackList.innerHTML = '';
 
-        let currentQuestion = 0;
-        let score = 0;
-        let isAnswered = false;
+            const answers = {
+                q1: 'vrai', q2: 'vrai', q4: 'b', q5: 'faux', q13: 'b', q15: 'vrai'
+            };
 
-        function renderQuestion() {
-            const quizContent = document.getElementById('quiz-content');
-            const questionData = quizData[currentQuestion];
-            
-            document.getElementById('question-counter').innerText = `Question ${currentQuestion + 1}/${quizData.length}`;
-            document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+            const feedback = {
+                q1: "C'est juste. Mohamed prend la place de son père pour aider sa mère.",
+                q2: "C'est Vrai. C'est le grand problème du livre : il a étudié mais il n'a pas de travail.",
+                q3: "Bien. Mohamed fait passer sa famille avant lui-même.",
+                q4: "Réponse B. Zineb ne voit pas de futur ici et veut partir loin.",
+                q5: "C'est Faux. Mohamed veut rester et vivre avec dignité dans son pays.",
+                q6: "Bonne analyse. Regardez s'il accepte son destin comme la volonté de Dieu.",
+                q7: "Brûler le diplôme montre que les études sont inutiles dans un système injuste.",
+                q9: "La police vole des fruits ou demande de l'argent illégalement.",
+                q11: "La police confisque sa charrette et ses outils de travail. Il perd tout.",
+                q12: "Échec. Il va à la préfecture pour parler au gouverneur, mais on l'ignore.",
+                q13: "Réponse B. Le Président utilise Mohamed pour calmer le peuple à la télé.",
+                q14: "Le journaliste veut vendre une histoire tragique pour gagner de l'argent.",
+                q15: "Oui. Sa mort provoque une révolution et le dictateur s'enfuit.",
+                q16: "Excellent. Un homme simple peut changer l'histoire du monde.",
+                q17: "Le feu qui détruit le corps ET le feu de la colère/révolution."
+            };
 
-            let optionsHtml = questionData.options.map((option, index) => `
-                <button onclick="handleAnswer(${index})" id="opt-${index}" class="w-full text-left p-4 rounded-xl border-2 border-stone-200 hover:border-red-400 hover:bg-red-50 transition-all duration-200 font-medium text-stone-700">
-                    ${option}
-                </button>
-            `).join('');
-
-            quizContent.innerHTML = `
-                <div class="fade-in space-y-6">
-                    <h2 class="text-xl font-semibold text-stone-800 leading-tight">${questionData.question}</h2>
-                    <div class="grid gap-3">${optionsHtml}</div>
-                    <div id="feedback-container" class="hidden mt-6 p-4 rounded-lg border-l-4"></div>
-                    <div class="pt-4 flex justify-end">
-                        <button id="next-btn" onclick="nextQuestion()" class="hidden bg-red-700 text-white px-6 py-2 rounded-full font-bold shadow-md hover:bg-red-800 transition-all flex items-center gap-2">
-                            ${currentQuestion + 1 === quizData.length ? 'Résultats' : 'Suivant'}
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        window.handleAnswer = function(index) {
-            if (isAnswered) return;
-            isAnswered = true;
-
-            const questionData = quizData[currentQuestion];
-            const feedbackContainer = document.getElementById('feedback-container');
-            const nextBtn = document.getElementById('next-btn');
-
-            const buttons = document.querySelectorAll('#quiz-content button[id^="opt-"]');
-            buttons.forEach((btn, i) => {
-                btn.disabled = true;
-                if (i === questionData.correct) {
-                    btn.classList.add('border-green-500', 'bg-green-50', 'text-green-900');
-                } else if (i === index) {
-                    btn.classList.add('border-red-400', 'bg-red-50', 'text-red-900');
-                } else {
-                    btn.classList.add('opacity-50');
-                }
+            Object.keys(answers).forEach(q => {
+                const selected = document.querySelector(`input[name="${q}"]:checked`)?.value;
+                const isCorrect = selected === answers[q];
+                const block = document.getElementById(q);
+                block.className = `question-block p-4 rounded-xl border-2 ${isCorrect ? 'correct-bg' : 'incorrect-bg'}`;
+                
+                const item = document.createElement('div');
+                item.className = 'bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-400';
+                item.innerHTML = `<p class="font-bold text-blue-800">Question ${q.replace('q','')}:</p>
+                                 <p class="feedback-text text-gray-700">${feedback[q]}</p>`;
+                feedbackList.appendChild(item);
             });
 
-            feedbackContainer.classList.remove('hidden');
-            if (index === questionData.correct) {
-                score++;
-                feedbackContainer.classList.add('bg-green-100', 'text-green-800', 'border-green-500');
-            } else {
-                feedbackContainer.classList.add('bg-red-100', 'text-red-800', 'border-red-500');
-            }
-            feedbackContainer.innerText = questionData.feedback;
-            nextBtn.classList.remove('hidden');
-        };
+            const openQs = ['q3', 'q6', 'q7', 'q9', 'q11', 'q12', 'q14', 'q16', 'q17'];
+            openQs.forEach(q => {
+                const item = document.createElement('div');
+                item.className = 'bg-white p-4 rounded-lg shadow-sm border-l-4 border-gray-400';
+                item.innerHTML = `<p class="font-bold text-gray-800 text-sm">Analyse Question ${q.replace('q','')}:</p>
+                                 <p class="feedback-text text-gray-600 text-sm">${feedback[q] || "Vérifiez vos arguments."}</p>`;
+                feedbackList.appendChild(item);
+            });
 
-        window.nextQuestion = function() {
-            isAnswered = false;
-            if (currentQuestion + 1 < quizData.length) {
-                currentQuestion++;
-                renderQuestion();
-            } else {
-                showResults();
-            }
-        };
-
-        function showResults() {
-            const quizContent = document.getElementById('quiz-content');
-            const percentage = Math.round((score / quizData.length) * 100);
-            
-            let message = score === quizData.length 
-                ? "Parfait ! Tu maîtrises parfaitement les enjeux politiques et humains de cette œuvre."
-                : score >= 10 ? "Très bien. Tu as compris l'essentiel du drame de Mohamed."
-                : "Lecture à approfondir. L'histoire est riche en symboles sur l'injustice sociale.";
-
-            quizContent.innerHTML = `
-                <div class="text-center space-y-8 py-4 fade-in">
-                    <div class="w-32 h-32 rounded-full border-8 border-red-100 flex items-center justify-center mx-auto">
-                        <span class="text-4xl font-black text-red-700">${percentage}%</span>
-                    </div>
-                    <div>
-                        <h2 class="text-2xl font-bold text-stone-800">Analyse terminée</h2>
-                        <p class="text-stone-600 mt-2">Score : <span class="font-bold text-red-700">${score} / ${quizData.length}</span></p>
-                    </div>
-                    <div class="bg-stone-50 p-6 rounded-2xl text-left border border-stone-200">
-                        <h3 class="font-bold text-stone-800 mb-2 underline decoration-red-500 underline-offset-4">Bilan de lecture :</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed">${message}</p>
-                    </div>
-                    <button onclick="location.reload()" class="bg-stone-800 text-white px-8 py-3 rounded-full font-bold hover:bg-stone-900 transition-all shadow-lg">
-                        Refaire le quiz
-                    </button>
-                </div>
-            `;
+            resultsPanel.scrollIntoView({ behavior: 'smooth' });
         }
-
-        renderQuestion();
     </script>
 </body>
 </html>
